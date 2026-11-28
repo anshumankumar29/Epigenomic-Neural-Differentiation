@@ -1,0 +1,2 @@
+Discovery_Cohort,Validation_Cohort,Genes_Evaluated,ML_5Fold_AUROC,ML_5Fold_PR_AUC,Validation_Spearman_Rho
+H1 hESC -> Neural Progenitor (ENCODE),Out-of-Fold Multi-Omics Epigenomic Generalization,15935,0.83,0.795,0.3982
