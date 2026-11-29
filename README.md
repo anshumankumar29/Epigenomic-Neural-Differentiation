@@ -39,34 +39,35 @@ During human embryonic stem cell (**H1 hESC**) differentiation into **Neural Pro
 
 ## 3. Key Scientific Findings
 
-1. **Coordinated Multi-Omics Coupling Across 15,935 Genes:**
-   * Cross-omics Spearman correlation and Z-score remodeling signatures demonstrate that transcriptional activation is driven by concerted **distal enhancer H3K27ac acetylation** (`ρ = 0.19` with RNA expression), **promoter H3K27ac/DNase opening**, and **focal enhancer CpG demethylation**, whereas repressed pluripotency genes undergo coordinated loss of enhancer/promoter acetylation and chromatin closure.
+1. **Coordinated Multi-Omics Remodeling Across 15,935 Protein-Coding Genes:**
+   * Cross-omics Spearman correlation and Z-score remodeling signatures show that neuroectodermal activation (`PAX6`, `SOX1`, `SOX2`, `DCX`, `MAP2`, `NES`) is driven by concerted distal enhancer H3K27ac acetylation (`ρ = 0.19` with RNA expression), promoter H3K27ac/DNase opening, and focal enhancer CpG demethylation[cite: 19, 20].
+   * Conversely, core pluripotency regulators (`POU5F1`, `NANOG`, `ZFP42`, `DNMT3B`) undergo coordinated loss of enhancer/promoter acetylation and chromatin closure[cite: 19, 20].
+
 2. **Master Neural TF Motif Enrichment & Pluripotency Decommissioning:**
-   * Neural-gained distal enhancers are strongly enriched for neural tube patterning factor **ZIC2** (**2.41× odds ratio**, `FDR = 1.07e-11`) and proneural bHLH factor **NEUROG2** (**1.21× odds ratio**, `FDR = 4.28e-3`).
-   * Conversely, the core hESC pluripotency heterodimer **POU5F1::SOX2** and the neuronal gene silencer **REST/NRSF** show **0.00% motif occupancy** in active neural enhancers, confirming complete enhancer decommissioning of the pluripotent state.
-3. **Epigenome-Only Prediction Achieves AUROC = 0.830 ± 0.020:**
-   * Without seeing any RNA-Seq measurements, the 5-fold cross-validated classifier separates activated from repressed genes with **AUROC = 0.830 ± 0.020** and **PR-AUC = 0.795**.
-   * **TreeSHAP** attribution ranks **Promoter H3K27ac** (`mean |SHAP| = 0.123`) and **Enhancer H3K27ac** (`0.101`) as the dominant positive drivers of gene activation, followed by **Enhancer DNase accessibility** (`0.057`), while **Promoter and Enhancer CpG methylation** (`r = -0.80` and `-0.53`) negatively impact activation probability.
-4. **Genome-Wide Epigenomic Generalization (`Spearman ρ = 0.398`):**
-   * Out-of-fold epigenomic predictions correlate strongly with observed RNA fold changes across all **15,935 protein-coding genes** (`ρ = 0.398`, `p < 1e-300`), cleanly separating canonical neural drivers (*PAX6*, *SOX1*, *MAP2*, *DCX*, *TUBB3*, *OTX2*, *NEUROD1*) from pluripotency regulators (*POU5F1*), with monotonic activation across distal enhancer H3K27ac quartiles (`Q1` to `Q4`).
+   * Neural-gained distal enhancers are strongly enriched for the neural tube patterning factor **ZIC2** (`2.41×` odds ratio, `FDR = 1.07e-11`) and the proneural bHLH factor **NEUROG2** (`1.21×` odds ratio, `FDR = 4.28e-3`)[cite: 19].
+   * The core hESC pluripotency heterodimer **POU5F1::SOX2** and the neuronal gene silencer **REST/NRSF** show `0.00%` motif occupancy in active neural enhancers, confirming complete enhancer decommissioning of the pluripotent state[cite: 19].
+
+3. **Epigenome-Only DEG Classification & TreeSHAP Attribution:**
+   * Among differentially regulated genes (`|log2FC| >= 1.0`, `FDR < 0.05`), a 5-fold stratified cross-validated classifier trained strictly on chromatin and methylation features separates transcriptional activation from repression with **Mean AUROC = 0.830 ± 0.020** and **PR-AUC = 0.795**[cite: 19, 20].
+   * TreeSHAP attribution ranks **Promoter H3K27ac** (`mean |SHAP| = 0.123`) and **Enhancer H3K27ac** (`0.101`) as the dominant positive drivers of gene activation, followed by **Enhancer DNase accessibility** (`0.057`), whereas **Promoter and Enhancer CpG methylation** (`r = -0.80` and `-0.53`) negatively impact activation probability[cite: 19].
+
+4. **Within-H1 Genome-Wide Out-of-Fold Generalization:**
+   * Out-of-fold epigenomic predictions correlate across all **15,935 protein-coding genes** in H1 (`Spearman ρ = 0.398`, `p < 1e-300`), separating canonical neural drivers (`PAX6`, `SOX1`, `MAP2`, `DCX`, `TUBB3`, `OTX2`, `NEUROD1`) from pluripotency regulators (`POU5F1`), with monotonic activation across distal enhancer H3K27ac quartiles (`Q1` to `Q4`)[cite: 19].
+
+5. **Independent Cross-Lineage Validation (H1 vs. H9):**
+   * Using independent ENCODE H9 total RNA-seq datasets (`ENCSR712BRU` undifferentiated hESCs vs. `ENCSR244ISQ` neural progenitors), expression changes across **5,775 shared H1 DEGs** replicate with **Pearson r = 0.723** (`p < 1e-100`), **Spearman ρ = 0.740**, and **84.8% directional concordance**[cite: 20].
+   * Zero-shot transfer of the H1-trained classifier onto **5,152 independent H9 DEGs** achieves **ROC-AUC = 0.833** and **PR-AUC = 0.844**[cite: 20].
 
 ---
 
-## 4. Key Findings
-* **Coordinated Chromatin-Transcription Remodeling:** Neuroectodermal regulators (`PAX6`, `SOX1`, `SOX2`, `DCX`, `MAP2`, `NES`) gain active promoter/enhancer marks alongside transcriptional induction, whereas core pluripotency factors (`POU5F1`, `NANOG`, `ZFP42`, `DNMT3B`) undergo coordinated epigenetic silencing.
-* **Epigenomic Classification of DEG Direction:** Among differentially regulated genes (`|log2FC| >= 1.0`, `FDR < 0.05`), chromatin and methylation remodeling distinguishes transcriptional activation from repression with **Mean AUROC = 0.830 ± 0.020** (5-fold stratified cross-validation in H1).
-* **Independent Cross-Lineage Validation (H1 vs. H9):** Using independent ENCODE H9 total RNA-seq datasets (`ENCSR712BRU` undifferentiated hESCs vs. `ENCSR244ISQ` neural progenitors), expression changes across **5,775 shared H1 DEGs** replicate with **Pearson r = 0.723** (`p < 1e-100`), **Spearman ρ = 0.740**, and **84.8% directional concordance**. Zero-shot transfer of the H1-trained classifier onto **5,152 independent H9 DEGs** achieves **ROC-AUC = 0.833** and **PR-AUC = 0.844**.
-
----
-
-## 5. Limitations & Future Directions
+## 4. Limitations & Future Directions
 * **Conditional Classification Scope:** The supervised models evaluate directional classification (*Activated* vs. *Repressed*) within differentially expressed gene sets rather than genome-wide prediction across static housekeeping loci. Extending this framework to continuous genome-wide expression regression across all protein-coding genes is a natural next step.
 * **Missing WGBS Coverage Handling:** During multi-assay matrix assembly, regulatory windows lacking sufficient bisulfite sequencing coverage were zero-filled (`0.0`). Future iterations will retain explicit binary missingness indicators so unmeasured CpG regions are modeled separately from true zero-change loci.
 * **Bulk vs. Single-Cell Resolution:** Bulk ENCODE assays average regulatory signals across heterogeneous progenitor populations; integrating paired single-cell `scRNA-seq + scATAC-seq` data would resolve transient lineage-commitment states along pseudotime.
 
 ---
 
-## 6. Repository Contents
+## 5. Repository Contents
 * `03_Epigenomic_Differentiation.ipynb` — Complete Google Colab Python workflow covering all 5 assays, motif scanning, and SHAP ML
 * `Figure1_RNAseq_Transcriptional_Remodeling.png` — Differential RNA-Seq PCA, volcano plot, and lineage marker heatmap
 * `Figure2_Chromatin_Histone_Remodeling.png` — Promoter & enhancer DNase, H3K27ac, and H3K4me3 remodeling dynamics
@@ -84,7 +85,7 @@ During human embryonic stem cell (**H1 hESC**) differentiation into **Neural Pro
 
 ---
 
-## 7. Key Visual Results
+## 6. Key Visual Results
 
 ### Transcriptomic Landscape (H1 hESC vs. Neural Progenitors)
 ![Transcriptomic Landscape](Figure1_RNAseq_Transcriptional_Remodeling.png)
