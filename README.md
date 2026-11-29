@@ -52,7 +52,21 @@ During human embryonic stem cell (**H1 hESC**) differentiation into **Neural Pro
 
 ---
 
-## 4. Repository Contents
+## 4. Key Findings
+* **Coordinated Chromatin-Transcription Remodeling:** Neuroectodermal regulators (`PAX6`, `SOX1`, `SOX2`, `DCX`, `MAP2`, `NES`) gain active promoter/enhancer marks alongside transcriptional induction, whereas core pluripotency factors (`POU5F1`, `NANOG`, `ZFP42`, `DNMT3B`) undergo coordinated epigenetic silencing.
+* **Epigenomic Classification of DEG Direction:** Among differentially regulated genes (`|log2FC| >= 1.0`, `FDR < 0.05`), chromatin and methylation remodeling distinguishes transcriptional activation from repression with **Mean AUROC = 0.830 ± 0.020** (5-fold stratified cross-validation in H1).
+* **Independent Cross-Lineage Validation (H1 vs. H9):** Using independent ENCODE H9 total RNA-seq datasets (`ENCSR712BRU` undifferentiated hESCs vs. `ENCSR244ISQ` neural progenitors), expression changes across **5,775 shared H1 DEGs** replicate with **Pearson r = 0.723** (`p < 1e-100`), **Spearman ρ = 0.740**, and **84.8% directional concordance**. Zero-shot transfer of the H1-trained classifier onto **5,152 independent H9 DEGs** achieves **ROC-AUC = 0.833** and **PR-AUC = 0.844**.
+
+---
+
+## 5. Limitations & Future Directions
+* **Conditional Classification Scope:** The supervised models evaluate directional classification (*Activated* vs. *Repressed*) within differentially expressed gene sets rather than genome-wide prediction across static housekeeping loci. Extending this framework to continuous genome-wide expression regression across all protein-coding genes is a natural next step.
+* **Missing WGBS Coverage Handling:** During multi-assay matrix assembly, regulatory windows lacking sufficient bisulfite sequencing coverage were zero-filled (`0.0`). Future iterations will retain explicit binary missingness indicators so unmeasured CpG regions are modeled separately from true zero-change loci.
+* **Bulk vs. Single-Cell Resolution:** Bulk ENCODE assays average regulatory signals across heterogeneous progenitor populations; integrating paired single-cell `scRNA-seq + scATAC-seq` data would resolve transient lineage-commitment states along pseudotime.
+
+---
+
+## 6. Repository Contents
 * `03_Epigenomic_Differentiation.ipynb` — Complete Google Colab Python workflow covering all 5 assays, motif scanning, and SHAP ML
 * `Figure1_RNAseq_Transcriptional_Remodeling.png` — Differential RNA-Seq PCA, volcano plot, and lineage marker heatmap
 * `Figure2_Chromatin_Histone_Remodeling.png` — Promoter & enhancer DNase, H3K27ac, and H3K4me3 remodeling dynamics
@@ -70,7 +84,7 @@ During human embryonic stem cell (**H1 hESC**) differentiation into **Neural Pro
 
 ---
 
-## 5. Key Visual Results
+## 7. Key Visual Results
 
 ### Transcriptomic Landscape (H1 hESC vs. Neural Progenitors)
 ![Transcriptomic Landscape](Figure1_RNAseq_Transcriptional_Remodeling.png)
